@@ -1,0 +1,9 @@
+[package]
+name = "lesson_04_collections_errors"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

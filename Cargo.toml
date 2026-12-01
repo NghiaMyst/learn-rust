@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "lessons/01_basics",
+    "lessons/02_ownership",
+    "lessons/03_structs_enums",
+    "lessons/04_collections_errors",
+    "lessons/05_generics_traits",
+    "lessons/06_iterators_closures",
+    "lessons/07_concurrency",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["NghiaMyst"]
+license = "MIT"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "allow"

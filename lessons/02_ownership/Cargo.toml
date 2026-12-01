@@ -1,0 +1,9 @@
+[package]
+name = "lesson_02_ownership"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
