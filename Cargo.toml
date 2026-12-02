@@ -9,6 +9,7 @@ members = [
     "lessons/06_iterators_closures",
     "lessons/07_concurrency",
     "projects/unit_converter",
+    "projects/text_analyzer",
 ]
 
 [workspace.package]

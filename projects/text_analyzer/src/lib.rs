@@ -1,0 +1,222 @@
+//! Thư viện cho Project 02: Text Analyzer & Slice Toolkit.
+//!
+//! Mục tiêu thực hành toàn diện Bài 02:
+//! 1. Immutable borrowing (`&str`) & phân biệt UTF-8 bytes vs chars
+//! 2. String slices (`&str`) trả về trực tiếp (zero-copy)
+//! 3. Mutable borrowing (`&mut String`) sửa dữ liệu tại chỗ
+//! 4. Slice của số (`&[i32]`, `&mut [i32]`)
+//! 5. Ownership transfer (`String -> String`)
+//!
+//! Chạy test bằng: `cargo test -p text_analyzer`
+
+// ============================================================================
+// NHÓM 1: Immutable Borrowing (&str) & UTF-8
+// ============================================================================
+
+/// Trả về độ dài theo số BYTE của chuỗi UTF-8.
+/// Lưu ý: tiếng Việt có dấu thường chiếm 2-3 bytes mỗi ký tự!
+pub fn byte_len(s: &str) -> usize {
+    s.len()
+}
+
+/// Trả về số KÝ TỰ (Unicode scalar values) thực tế trong chuỗi.
+pub fn char_count(s: &str) -> usize {
+    s.chars().count()
+}
+
+/// Đếm số từ trong chuỗi (tách bởi bất kỳ khoảng trắng nào: space, tab, newline).
+pub fn word_count(s: &str) -> usize {
+    let _ = s;
+    todo!("Đếm số từ (gợi ý: s.split_whitespace().count())")
+}
+
+/// Đếm số dòng trong chuỗi (tự động xử lý chuẩn cả `\n` Linux và `\r\n` Windows).
+/// Chuỗi rỗng `""` có 0 dòng.
+pub fn line_count(s: &str) -> usize {
+    let _ = s;
+    todo!("Đếm số dòng (gợi ý: s.lines().count())")
+}
+
+// ============================================================================
+// NHÓM 2: String Slices (&str -> &str) — Zero-copy
+// ============================================================================
+
+/// Lấy từ đầu tiên trong chuỗi (bỏ qua khoảng trắng đầu nếu có).
+/// Nếu chuỗi rỗng hoặc toàn khoảng trắng, trả về `""`.
+pub fn first_word(s: &str) -> &str {
+    let _ = s;
+    todo!("Trả về slice của từ đầu tiên (gợi ý: s.split_whitespace().next().unwrap_or(\"\"))")
+}
+
+/// Lấy từ cuối cùng trong chuỗi. Nếu không có từ nào, trả về `""`.
+pub fn last_word(s: &str) -> &str {
+    let _ = s;
+    todo!("Trả về slice của từ cuối cùng (gợi ý: s.split_whitespace().last())")
+}
+
+/// Tìm từ dài nhất theo SỐ KÝ TỰ (không phải số byte).
+/// Nếu có nhiều từ dài bằng nhau, giữ từ xuất hiện đầu tiên.
+/// Nếu chuỗi không có từ nào, trả về `""`.
+pub fn longest_word(s: &str) -> &str {
+    let _ = s;
+    todo!("Duyệt s.split_whitespace() và so sánh theo .chars().count()")
+}
+
+/// Trích xuất đoạn văn bản nằm bên trong cặp ngoặc vuông `[...]` đầu tiên.
+/// Ví dụ: `"ERROR [404] not found"` -> `Some("404")`.
+/// Nếu không có `[` hoặc không có `]` sau `[`, trả về `None`.
+pub fn extract_in_brackets(s: &str) -> Option<&str> {
+    let _ = s;
+    todo!("Tìm vị trí '[' bằng s.find('['), rồi tìm ']' trong phần còn lại &s[start + 1..]")
+}
+
+// ============================================================================
+// NHÓM 3: Mutable Borrowing (&mut String) — Sửa trực tiếp trên biến gốc
+// ============================================================================
+
+/// Chuẩn hóa khoảng trắng: bỏ khoảng trắng thừa ở đầu/cuối và gom nhiều khoảng trắng
+/// liên tiếp thành đúng 1 dấu cách `" "`.
+/// Ví dụ: `"   xin   chào\tRust  \n "` -> `"xin chào Rust"`
+pub fn normalize_whitespace(s: &mut String) {
+    let _ = s;
+    todo!(
+        "Gợi ý: tách từ bằng split_whitespace(), gom thành Vec<&str> rồi .join(\" \"), gán lại *s = ..."
+    )
+}
+
+/// Nối thêm `tag` vào cuối `s`.
+/// Nếu `s` chưa rỗng, thêm 1 dấu cách `" "` trước khi nối `tag`.
+pub fn append_tag(s: &mut String, tag: &str) {
+    let _ = (s, tag);
+    todo!("Nếu !s.is_empty() thì s.push(' '), sau đó s.push_str(tag)")
+}
+
+/// Che từ `target` trong `s` bằng dấu `*` (số lượng dấu `*` bằng số ký tự của `target`).
+/// Nếu `target` rỗng thì không làm gì cả.
+/// Ví dụ: `s = "rust is fun"`, `target = "fun"` -> `"rust is ***"`.
+pub fn censor_word(s: &mut String, target: &str) {
+    let _ = (s, target);
+    todo!(
+        "Tạo chuỗi sao bằng \"*\".repeat(target.chars().count()) rồi dùng s.replace(target, &stars)"
+    )
+}
+
+// ============================================================================
+// NHÓM 4: Slice của số (&[i32] và &mut [i32])
+// ============================================================================
+
+/// Tính tổng tất cả phần tử trong slice `&[i32]`.
+pub fn sum_slice(nums: &[i32]) -> i32 {
+    let _ = nums;
+    todo!("Duyệt `for &n in nums` để cộng dồn (hoặc nums.iter().sum())")
+}
+
+/// Tìm giá trị lớn nhất trong slice `&[i32]`. Trả về `None` nếu slice rỗng.
+pub fn max_in_slice(nums: &[i32]) -> Option<i32> {
+    let _ = nums;
+    todo!("Trả về None nếu nums.is_empty(), ngược lại duyệt tìm max")
+}
+
+/// Nhân đôi từng phần tử NGAY TẠI CHỖ trên slice khả biến `&mut [i32]`.
+pub fn double_in_place(nums: &mut [i32]) {
+    let _ = nums;
+    todo!("Duyệt `for n in nums` rồi sửa giá trị qua `*n *= 2`")
+}
+
+// ============================================================================
+// NHÓM 5: Ownership Transfer (nhận String, trả lại String)
+// ============================================================================
+
+/// Nhận quyền sở hữu `String`, chuyển toàn bộ sang chữ IN HOA và trả lại `String` mới.
+/// (Chú ý: caller sau khi gọi hàm này sẽ không dùng lại được biến gốc trừ khi `.clone()`).
+pub fn into_uppercase_owned(s: String) -> String {
+    let _ = s;
+    todo!("Trả về s.to_uppercase()")
+}
+
+// ============================================================================
+// UNIT TESTS
+// ============================================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_utf8_len_and_counts() {
+        let viet = "Xin chào";
+        // 'à' trong UTF-8 chiếm 2 bytes -> tổng 9 bytes, nhưng chỉ có 8 ký tự
+        assert_eq!(byte_len(viet), 9);
+        assert_eq!(char_count(viet), 8);
+        assert_eq!(word_count(viet), 2);
+
+        let multiline_win = "dòng 1\r\ndòng 2\r\ndòng 3";
+        let multiline_linux = "dòng 1\ndòng 2\ndòng 3";
+        assert_eq!(line_count(multiline_win), 3);
+        assert_eq!(line_count(multiline_linux), 3);
+        assert_eq!(line_count(""), 0);
+    }
+
+    #[test]
+    fn test_string_slices() {
+        assert_eq!(first_word("   hello   rust  "), "hello");
+        assert_eq!(first_word("   "), "");
+        assert_eq!(last_word("   hello   rust  "), "rust");
+        assert_eq!(last_word(""), "");
+
+        // "chào" (4 chars, 5 bytes) vs "rust" (4 chars, 4 bytes) -> bằng số char, giữ từ đầu tiên!
+        assert_eq!(longest_word("xin chào rustacean"), "rustacean");
+        assert_eq!(longest_word("chào rust"), "chào");
+        assert_eq!(longest_word("   "), "");
+    }
+
+    #[test]
+    fn test_extract_in_brackets() {
+        assert_eq!(extract_in_brackets("ERROR [404] Not Found"), Some("404"));
+        assert_eq!(extract_in_brackets("[INFO] Server started"), Some("INFO"));
+        assert_eq!(extract_in_brackets("no brackets here"), None);
+        assert_eq!(extract_in_brackets("unclosed [bracket"), None);
+        assert_eq!(extract_in_brackets("wrong ]order["), None);
+    }
+
+    #[test]
+    fn test_mutable_borrowing_strings() {
+        let mut s = String::from("   xin   chào\tRust  \n ");
+        normalize_whitespace(&mut s);
+        assert_eq!(s, "xin chào Rust");
+
+        let mut tags = String::new();
+        append_tag(&mut tags, "#rust");
+        append_tag(&mut tags, "#learn");
+        assert_eq!(tags, "#rust #learn");
+
+        let mut msg = String::from("học rust rất vui, rust rất nhanh");
+        censor_word(&mut msg, "rust");
+        assert_eq!(msg, "học **** rất vui, **** rất nhanh");
+
+        censor_word(&mut msg, "");
+        assert_eq!(msg, "học **** rất vui, **** rất nhanh");
+    }
+
+    #[test]
+    fn test_number_slices() {
+        let arr = [1, 2, 3, 4, 5];
+        assert_eq!(sum_slice(&arr), 15);
+        assert_eq!(sum_slice(&arr[1..4]), 9); // slice con: [2, 3, 4]
+        assert_eq!(max_in_slice(&arr), Some(5));
+        assert_eq!(max_in_slice(&[]), None);
+
+        let mut data = vec![10, 20, 30];
+        double_in_place(&mut data);
+        assert_eq!(data, vec![20, 40, 60]);
+    }
+
+    #[test]
+    fn test_ownership_transfer() {
+        let original = String::from("xin chào rust");
+        let upper = into_uppercase_owned(original.clone());
+        // Nhờ .clone(), biến `original` vẫn còn sống để kiểm tra
+        assert_eq!(original, "xin chào rust");
+        assert_eq!(upper, "XIN CHÀO RUST");
+    }
+}

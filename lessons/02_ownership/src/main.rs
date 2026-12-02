@@ -17,7 +17,7 @@ fn main() {
     println!("After mut borrow: {greeting}");
 
     // String slice (&str)
-    let first = first_word(&s2);
+    let first: &str = first_word(&s2);
     println!("First word of '{s2}' is '{first}'");
 }
 
