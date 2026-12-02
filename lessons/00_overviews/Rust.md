@@ -39,3 +39,18 @@ tab_spaces = 4
 - Thời gian biên dịch chậm hơn 
 - Prototype ban đầu chậm hơn
 - /target khá nặng
+
+## Một số câu lệnh
+
+```bash
+cargo new folder_path;
+cargo new folder_path --lib; # chỉ tạo library khong có hàm main();
+
+cargo check -p name # kiểm tra lỗi cú pháp
+cargo test -p name # chạy unit test của project
+cargo run -p name # Biên dịch và chạy
+
+cargo fmt --all # chạy format và lint
+cargo clippy -p name --all-targets -- -D warnings 
+
+```
