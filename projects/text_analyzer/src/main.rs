@@ -40,26 +40,29 @@ fn main() {
                 }
             }
             "3" => {
-                // TODO: Gọi `normalize_whitespace(&mut text)` rồi in kết quả
                 let _ = normalize_whitespace;
-                todo!("Chức năng 3: Chuẩn hóa khoảng trắng")
+                println!("--- Chuẩn hóa khoảng trắng (&mut String) ---");
+                normalize_whitespace(&mut text);
+                println!("Văn bản sau khi chuẩn hóa: {}", text);
             }
             "4" => {
-                // TODO: Đọc tag bằng `read_input`, gọi `append_tag(&mut text, &tag)`
-                let _ = append_tag;
-                todo!("Chức năng 4: Nối thêm tag")
+                println!("--- Nối thêm tag (&mut String) ---");
+                let tag = read_input("Nhập tag cần nối: ");
+                append_tag(&mut text, &tag);
+                println!("Văn bản sau khi nối tag: {}", text);
             }
             "5" => {
-                // TODO: Đọc từ cần che bằng `read_input`, gọi `censor_word(&mut text, &target)`
-                let _ = censor_word;
-                todo!("Chức năng 5: Che từ nhạy cảm")
+                println!("--- Che từ bằng dấu *** (&mut String) ---");
+                let target = read_input("Nhập từ cần che: ");
+                censor_word(&mut text, &target);
+                println!("Văn bản sau khi che từ: {}", text);
             }
             "6" => {
                 // TODO: Demo Move vs Clone!
                 // Gọi `into_uppercase_owned(text.clone())` và in bản IN HOA
                 // (giữ nguyên `text` gốc nhờ `.clone()`)
-                let _ = into_uppercase_owned;
-                todo!("Chức năng 6: Xem bản IN HOA (Clone + Move)")
+                let upper = into_uppercase_owned(text.clone());
+                println!("Bản IN HOA (clone): {}", upper);
             }
             "7" => {
                 // Demo slice của số (&[i32] và &mut [i32])

@@ -26,15 +26,27 @@ pub fn char_count(s: &str) -> usize {
 
 /// Đếm số từ trong chuỗi (tách bởi bất kỳ khoảng trắng nào: space, tab, newline).
 pub fn word_count(s: &str) -> usize {
-    let _ = s;
-    todo!("Đếm số từ (gợi ý: s.split_whitespace().count())")
+    let mut count = 0;
+    let mut in_word = false;
+    let chars = s.chars();
+
+    for c in chars {
+        if c.is_whitespace() {
+            in_word = false;
+        } else if !in_word {
+            in_word = true;
+            count += 1;
+        }
+    }
+
+    count
+    // todo!("Đếm số từ (gợi ý: s.split_whitespace().count())")
 }
 
 /// Đếm số dòng trong chuỗi (tự động xử lý chuẩn cả `\n` Linux và `\r\n` Windows).
 /// Chuỗi rỗng `""` có 0 dòng.
 pub fn line_count(s: &str) -> usize {
-    let _ = s;
-    todo!("Đếm số dòng (gợi ý: s.lines().count())")
+    s.lines().count()
 }
 
 // ============================================================================
@@ -44,30 +56,42 @@ pub fn line_count(s: &str) -> usize {
 /// Lấy từ đầu tiên trong chuỗi (bỏ qua khoảng trắng đầu nếu có).
 /// Nếu chuỗi rỗng hoặc toàn khoảng trắng, trả về `""`.
 pub fn first_word(s: &str) -> &str {
-    let _ = s;
-    todo!("Trả về slice của từ đầu tiên (gợi ý: s.split_whitespace().next().unwrap_or(\"\"))")
+    s.split_whitespace().next().unwrap_or("")
 }
 
 /// Lấy từ cuối cùng trong chuỗi. Nếu không có từ nào, trả về `""`.
 pub fn last_word(s: &str) -> &str {
-    let _ = s;
-    todo!("Trả về slice của từ cuối cùng (gợi ý: s.split_whitespace().last())")
+    s.split_whitespace().last().unwrap_or("")
 }
 
 /// Tìm từ dài nhất theo SỐ KÝ TỰ (không phải số byte).
 /// Nếu có nhiều từ dài bằng nhau, giữ từ xuất hiện đầu tiên.
 /// Nếu chuỗi không có từ nào, trả về `""`.
 pub fn longest_word(s: &str) -> &str {
-    let _ = s;
-    todo!("Duyệt s.split_whitespace() và so sánh theo .chars().count()")
+    let mut slices = s.split_whitespace();
+    let mut longest = slices.next();
+
+    for word in slices {
+        if word.chars().count() > longest.unwrap_or("").chars().count() {
+            longest = Some(word);
+        }
+    }
+    longest.unwrap_or("")
 }
 
 /// Trích xuất đoạn văn bản nằm bên trong cặp ngoặc vuông `[...]` đầu tiên.
 /// Ví dụ: `"ERROR [404] not found"` -> `Some("404")`.
 /// Nếu không có `[` hoặc không có `]` sau `[`, trả về `None`.
 pub fn extract_in_brackets(s: &str) -> Option<&str> {
-    let _ = s;
-    todo!("Tìm vị trí '[' bằng s.find('['), rồi tìm ']' trong phần còn lại &s[start + 1..]")
+    if let Some(idx) = s.find('[') {
+        if let Some(idx_res) = s[idx + 1..].find(']') {
+            Some(&s[idx + 1..idx + 1 + idx_res])
+        } else {
+            None
+        }
+    } else {
+        None
+    }
 }
 
 // ============================================================================
@@ -78,27 +102,34 @@ pub fn extract_in_brackets(s: &str) -> Option<&str> {
 /// liên tiếp thành đúng 1 dấu cách `" "`.
 /// Ví dụ: `"   xin   chào\tRust  \n "` -> `"xin chào Rust"`
 pub fn normalize_whitespace(s: &mut String) {
-    let _ = s;
-    todo!(
-        "Gợi ý: tách từ bằng split_whitespace(), gom thành Vec<&str> rồi .join(\" \"), gán lại *s = ..."
-    )
+    *s = s.split_whitespace().collect::<Vec<&str>>().join(" ");
 }
 
 /// Nối thêm `tag` vào cuối `s`.
 /// Nếu `s` chưa rỗng, thêm 1 dấu cách `" "` trước khi nối `tag`.
 pub fn append_tag(s: &mut String, tag: &str) {
-    let _ = (s, tag);
-    todo!("Nếu !s.is_empty() thì s.push(' '), sau đó s.push_str(tag)")
+    if !s.is_empty() {
+        s.push(' ');
+        s.push_str(tag);
+    } else {
+        s.push_str(tag);
+    }
 }
 
 /// Che từ `target` trong `s` bằng dấu `*` (số lượng dấu `*` bằng số ký tự của `target`).
 /// Nếu `target` rỗng thì không làm gì cả.
 /// Ví dụ: `s = "rust is fun"`, `target = "fun"` -> `"rust is ***"`.
 pub fn censor_word(s: &mut String, target: &str) {
-    let _ = (s, target);
-    todo!(
-        "Tạo chuỗi sao bằng \"*\".repeat(target.chars().count()) rồi dùng s.replace(target, &stars)"
-    )
+    if target.is_empty() {
+        return;
+    }
+    let stars = "*".repeat(target.chars().count());
+
+    // while let Some(idx) = s.find(target) {
+    //     s.replace_range(idx..idx + target.len(), &stars);
+    // }
+
+    *s = s.replace(target, &stars);
 }
 
 // ============================================================================
@@ -107,20 +138,33 @@ pub fn censor_word(s: &mut String, target: &str) {
 
 /// Tính tổng tất cả phần tử trong slice `&[i32]`.
 pub fn sum_slice(nums: &[i32]) -> i32 {
-    let _ = nums;
-    todo!("Duyệt `for &n in nums` để cộng dồn (hoặc nums.iter().sum())")
+    let mut total = 0;
+    for &n in nums {
+        total += n;
+    }
+    total
 }
 
 /// Tìm giá trị lớn nhất trong slice `&[i32]`. Trả về `None` nếu slice rỗng.
 pub fn max_in_slice(nums: &[i32]) -> Option<i32> {
-    let _ = nums;
-    todo!("Trả về None nếu nums.is_empty(), ngược lại duyệt tìm max")
+    if nums.is_empty() {
+        return None;
+    }
+
+    let mut max = nums[0];
+    for &n in nums {
+        if n > max {
+            max = n;
+        }
+    }
+    Some(max)
 }
 
 /// Nhân đôi từng phần tử NGAY TẠI CHỖ trên slice khả biến `&mut [i32]`.
 pub fn double_in_place(nums: &mut [i32]) {
-    let _ = nums;
-    todo!("Duyệt `for n in nums` rồi sửa giá trị qua `*n *= 2`")
+    for n in nums {
+        *n *= 2;
+    }
 }
 
 // ============================================================================
@@ -130,8 +174,7 @@ pub fn double_in_place(nums: &mut [i32]) {
 /// Nhận quyền sở hữu `String`, chuyển toàn bộ sang chữ IN HOA và trả lại `String` mới.
 /// (Chú ý: caller sau khi gọi hàm này sẽ không dùng lại được biến gốc trừ khi `.clone()`).
 pub fn into_uppercase_owned(s: String) -> String {
-    let _ = s;
-    todo!("Trả về s.to_uppercase()")
+    s.to_uppercase()
 }
 
 // ============================================================================

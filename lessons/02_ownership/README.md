@@ -108,3 +108,35 @@ println!("{first}");
 String: Kiểu sở hữu chuỗi trên HEAP, có thể thay đổi kích thước
 
 &str (string slice): gồm con trỏ + độ dài -> không sở hữu, không cấp phát trên RAM
+
+# More details
+
+**Notes**: Borrowing (Mượn) có thể tưởng tượng như có một hợp đồng và hết hợp đồng sẽ quay về chủ sở hữu (ownership)
+
+Phân tích kĩ hơn ví dụ hàm này
+
+```rust
+pub fn first_word(s: &str) -> &str {
+    match s.find(' ') {
+        Some(idx) => &s[..idx],
+        None => s,
+    }
+}
+
+// main
+let mut text = String::from("hello rust");
+let word = first_word(&text); // word đang cầm "vé mượn" trỏ vào text
+
+text.clear(); // LỖI BIÊN DỊCH! Không được xóa text khi word vẫn đang mượn nó
+println!("{}", word);
+```
+
+Mượn vào sẽ là mượn vùng dữ liệu, và ý nghĩa của immutable tức là vùng dữ liệu đó sẽ k đc thay đổi. 
+
+Ví dụ trong ví dụ trên -> &s[..idx] không thay đổi vùng nhớ mà chỉ copy con trỏ (thông tin con trỏ + độ dài) trên stack
+
+Khi return thì biến đang cầm value return thì `vùng nhớ của text` cũng không thay đổi được
+
+Khi nào thì lần mượn kết thúc: **Dựa vào vị trí lần cuối cùng được gọi của biến cầm nó**, chứ không phải vị trí cuối của block '}'
+
+-> `Đây là ví dụ cho việc Rust là "compile time" check`
