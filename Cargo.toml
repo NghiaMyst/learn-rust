@@ -10,6 +10,7 @@ members = [
     "lessons/07_concurrency",
     "projects/unit_converter",
     "projects/text_analyzer",
+    "projects/task_board",
 ]
 
 [workspace.package]
